@@ -1,0 +1,27 @@
+---
+import DevinLogo from "./DevinLogo.astro";
+import ChicagoStar from "./ChicagoStar.astro";
+---
+
+<footer class="page-shell border-t border-[var(--color-line)] bg-[var(--color-bg)]">
+  <div class="section-x flex flex-col gap-10 py-10 md:flex-row md:items-start md:justify-between">
+    <div class="max-w-sm">
+      <a href="/" class="flex items-center gap-[10px] text-[var(--color-ink)]" aria-label="Devin Chicago home">
+        <DevinLogo />
+        <ChicagoStar />
+        <span class="text-[23px] tracking-[-0.5px] text-[var(--color-muted)]">Chicago</span>
+      </a>
+      <p class="mt-4 text-sm leading-6 text-[var(--color-muted)]">
+        Built by the community, for the community. A local chapter of the Cognition Devin community.
+      </p>
+    </div>
+    <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm" aria-label="Footer navigation">
+      <a class="nav-link" href="/join/">Join</a>
+      <a class="nav-link" href="/events/">Events</a>
+      <a class="nav-link" href="/speak/">Speak</a>
+      <a class="nav-link" href="/partners/">Partners</a>
+      <a class="nav-link" href="/code-of-conduct/">Code of Conduct</a>
+      <a class="nav-link" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</footer>

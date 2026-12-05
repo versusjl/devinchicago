@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChicagoStar from "../components/ChicagoStar.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const groups: [string, string[]][] = [
+  ["MODELS AND AI LABS", ["OpenAI", "Anthropic", "Google Gemini", "SpaceXAI / Cursor"]],
+  ["AI PLATFORMS", ["ElevenLabs", "Cerebras", "Fireworks"]],
+  ["DATABASES", ["Supabase", "PostgreSQL", "Convex"]],
+  ["HOSTING AND INFRA", ["Cloudflare", "Vercel"]],
+];
+---
+
+<BaseLayout title="Partners" description="Partner with Devin Chicago as a product company, community organization, venue, or sponsor.">
+  <section class="page-shell relative overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-bg)]">
+    <div class="section-x grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_540px] lg:items-center">
+      <div>
+        <img src="/assets/chicago-skyline.png" alt="Line drawing of the Chicago skyline" class="mb-8 w-full max-w-[440px] mix-blend-multiply" />
+        <div class="mb-5 flex items-center gap-[14px]">
+          <div class="flex gap-[6px] text-[var(--color-red)]" aria-hidden="true"><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /></div>
+          <p class="eyebrow">PARTNERS</p>
+        </div>
+        <h1 class="max-w-2xl text-5xl font-normal leading-[0.98] tracking-[-2px] md:text-7xl">Chicago is<br />better together.</h1>
+        <p class="eyebrow mt-7">PRODUCTS&nbsp;&nbsp;/&nbsp;&nbsp;COMMUNITIES&nbsp;&nbsp;/&nbsp;&nbsp;ONE CITY</p>
+        <p class="mt-5 max-w-xl text-base leading-7 text-[var(--color-muted)]">
+          This is the best city to build in, and it's full of great communities. Devin works alongside the tools you already use, so our room does too. Bring your product, or bring your people.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/?topic=product" class="button-primary">Showcase your product</a>
+          <a href="/contact/?topic=community" class="button-secondary">Partner as a community</a>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="/images/chicago-lakefront.jpg" alt="Chicago skyline across Lake Michigan" class="h-[360px] w-full object-cover md:h-[520px]" loading="eager" />
+        <div class="absolute inset-x-8 bottom-0 h-20 translate-y-1/2 bg-[var(--color-panel)] opacity-70 [clip-path:polygon(0_0,100%_0,50%_100%)]" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Devin works alongside these tools.<br />We'd love to host alongside their people.</h2>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
+        Chicago engineers build with all of these next to Devin. If you're part of one of these teams or the community around it, co-host a night with us, or invite us to host one with you.
+      </p>
+      <div class="mt-12 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2 lg:grid-cols-4">
+        {groups.map(([label, items]) => (
+          <section class="bg-white p-6">
+            <h3 class="eyebrow">{label}</h3>
+            <ul class="mt-5 space-y-2">
+              {items.map((item) => <li class="text-lg font-medium">{item}</li>)}
+            </ul>
+            <p class="mt-4 text-xs leading-5 text-[var(--color-muted)]">and their Chicago communities</p>
+          </section>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col gap-4 border border-[var(--color-line)] bg-[var(--color-panel)] p-5 md:flex-row md:items-center md:justify-between">
+        <p class="flex gap-3 text-sm leading-6 text-[var(--color-muted)]"><ChicagoStar class="mt-1 h-3.5 w-3.5 shrink-0" />Not on the list? It's a long one, and we're still writing it. If your community builds in Chicago, we want to share a room.</p>
+        <a href="/contact/?topic=community" class="button-primary shrink-0">Host with us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-[var(--color-panel)]">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Bring a product.<br />Or bring a community.</h2>
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
+        <article class="border border-[var(--color-line)] bg-white p-7 md:p-9">
+          <p class="eyebrow">FOR COMPANIES</p>
+          <h3 class="mt-5 text-3xl font-normal tracking-[-0.8px]">Showcase your product</h3>
+          <p class="mt-4 text-sm leading-7 text-[var(--color-muted)]">If engineers here build with it next to Devin, they want to see it. Put it in front of the people who will use it on Monday.</p>
+          <ol class="mt-7 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+            {["Demo it live at a meetup", "Run a hands-on workshop", "Support a build night"].map((item, index) => (
+              <li class="flex gap-5 py-4 text-sm"><span class="eyebrow">0{index + 1}</span><span>{item}</span></li>
+            ))}
+          </ol>
+          <a href="/contact/?topic=product" class="button-primary mt-7">Showcase your product</a>
+        </article>
+        <article class="border border-[var(--color-line)] bg-white p-7 md:p-9">
+          <p class="eyebrow">FOR COMMUNITY ORGS</p>
+          <h3 class="mt-5 text-3xl font-normal tracking-[-0.8px]">Partner as a community</h3>
+          <p class="mt-4 text-sm leading-7 text-[var(--color-muted)]">Chicago has more good tech communities than any one calendar can hold. Let's stop competing for the same Thursday.</p>
+          <ol class="mt-7 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+            {["Co-host an event", "Trade speakers and share stages", "Cross-promote each other's calendars"].map((item, index) => (
+              <li class="flex gap-5 py-4 text-sm"><span class="eyebrow">0{index + 1}</span><span>{item}</span></li>
+            ))}
+          </ol>
+          <a href="/contact/?topic=community" class="button-secondary mt-7">Partner as a community</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Lots of great communities.<br />We'd like to stand next to yours.</h2>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
+        We're building this list in the open. If you run a professional meetup, a founder circle or a neighborhood tech night, there's a spot here with your name on it.
+      </p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <article class="border border-[var(--color-line)] bg-white p-5">
+          <ChicagoStar class="h-4 w-4" />
+          <img src="/assets/ferris-logo.png" alt="Ferris & Co logo" class="mt-8 h-9 w-auto object-contain" loading="lazy" />
+          <p class="mt-3 text-sm text-[var(--color-muted)]">Venue Partner</p>
+          <a href="https://ferrischicago.com" target="_blank" rel="noreferrer" class="mt-2 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">ferrischicago.com</a>
+        </article>
+        {Array.from({ length: 3 }).map(() => (
+          <article class="border border-dashed border-[var(--color-line)] bg-white p-5">
+            <ChicagoStar class="h-4 w-4" />
+            <h3 class="mt-8 text-lg font-medium text-[var(--color-muted)]">Your community here</h3>
+            <p class="mt-2 text-sm text-[var(--color-muted)]">Open spot</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Best city. Great communities."
+    subtitle="Let's build it together."
+    body="Tell us what you make or who you gather, and an ambassador will be in touch."
+    buttonLabel="Become a partner"
+    href="/contact/?topic=partnership"
+  />
+</BaseLayout>
