@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4321';
 const executablePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = ['/', '/about/', '/speak/', '/partners/', '/events/', '/events/pro-user-group/', '/contact/', '/code-of-conduct/'];
+const pages = ['/', '/about/', '/speak/', '/partners/', '/events/', '/events/pro-user-group/', '/contact/', '/join/', '/code-of-conduct/'];
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'mobile', width: 390, height: 844 },

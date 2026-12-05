@@ -25,6 +25,16 @@ export default defineSchema({
     createdAt: v.number(),
   }).index("by_created_at", ["createdAt"]),
 
+
+  communityJoins: defineTable({
+    name: v.string(),
+    email: v.string(),
+    interest: v.optional(v.string()),
+    note: v.optional(v.string()),
+    status: v.string(),
+    createdAt: v.number(),
+  }).index("by_created_at", ["createdAt"]),
+
   contactMessages: defineTable({
     topic: v.string(),
     name: v.string(),

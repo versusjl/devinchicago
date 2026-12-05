@@ -41,7 +41,7 @@ The forms are stored in Convex. The site still builds before Convex is connected
 
 ## Join-community link
 
-Set `PUBLIC_JOIN_COMMUNITY_URL` locally and as a GitHub Actions repository variable. Until it is set, the “Join the community” buttons fall back to `/contact`.
+By default, the “Join the community” buttons open the built-in `/join` page and store signups in Convex. If you later want to use Luma instead, set `PUBLIC_JOIN_COMMUNITY_URL` locally and as a GitHub Actions repository variable to the full Luma URL.
 
 ## GitHub Pages deployment
 

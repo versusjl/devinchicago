@@ -96,6 +96,29 @@ export const submitSpeakerApplication = mutation({
   },
 });
 
+export const submitCommunityJoin = mutation({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    interest: v.optional(v.string()),
+    note: v.optional(v.string()),
+    ...sharedFormArgs,
+  },
+  handler: async (ctx, args) => {
+    validateHoneypot(args.website, args.startedAt);
+    const join = {
+      name: requiredText(args.name, "Name", 120),
+      email: validEmail(args.email),
+      interest: optionalText(args.interest, "Interest", 120),
+      note: optionalText(args.note, "Note", 1000),
+      status: "new",
+      createdAt: Date.now(),
+    };
+    await ctx.db.insert("communityJoins", join);
+    return { ok: true };
+  },
+});
+
 export const submitContactMessage = mutation({
   args: {
     topic: v.string(),

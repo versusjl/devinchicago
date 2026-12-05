@@ -29,6 +29,18 @@ function check(condition, message) { if (!condition) failures.push(message); con
   await page.close();
 }
 
+
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await page.goto(baseUrl + '/join/', { waitUntil: 'networkidle' });
+  check(!(await page.getByLabel('Your name').evaluate((element) => element.checkValidity())), 'join required fields use native validation');
+  await page.getByLabel('Your name').fill('Test Person');
+  await page.getByLabel('Email').fill('test@example.com');
+  await page.getByRole('button', { name: 'Join Devin Chicago' }).click();
+  check((await page.getByRole('alert').textContent())?.includes('not connected yet'), 'join degrades clearly before Convex is configured');
+  await page.close();
+}
+
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await page.goto(baseUrl + '/speak/', { waitUntil: 'networkidle' });
