@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChicagoStar from "../components/ChicagoStar.astro";
+import DevinMark from "../components/DevinMark.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const capabilities = [
+  ["01", "Understand and plan", "Maps the codebase and its architecture, and keeps the diagrams current as the code changes."],
+  ["02", "Code and test", "Takes a task in the cloud, on desktop or from an @Devin mention, then tests what it built."],
+  ["03", "Review", "Finds bugs and vulnerabilities before they reach production."],
+  ["04", "Automate and maintain", "Runs scheduled and trigger-based workflows for the repetitive work."],
+];
+const companies = [
+  ["01", "AHEAD", "Headquartered in Chicago", "ahead.com"],
+  ["02", "Litera", "Headquartered in Chicago", "litera.com"],
+  ["03", "Manifest", "Headquartered in Chicago", "usemanifest.com"],
+  ["04", "Ferris & Co", "Headquartered in Chicago", "ferrischicago.com"],
+  ["05", "Solar Survey AI", "Headquartered in Chicago", "solarsurvey.ai"],
+  ["06", "Citi", "Chicago office", "citi.com"],
+  ["07", "Goldman Sachs", "Chicago office", "goldmansachs.com"],
+  ["08", "BNY", "Chicago office", "bny.com"],
+  ["09", "AT&T", "Chicago office", "att.com"],
+  ["10", "ServiceNow", "Chicago office", "servicenow.com"],
+  ["11", "Elevance Health", "Chicago office", "elevancehealth.com"],
+  ["12", "Cognizant", "Chicago office", "cognizant.com"],
+];
+---
+
+<BaseLayout title="About" description="Learn about Devin Chicago, the volunteer-run local chapter of the Cognition Devin community.">
+  <section class="page-shell relative overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-bg)]">
+    <div class="pointer-events-none absolute right-[-220px] top-[-100px] hidden text-black opacity-[0.04] lg:block" aria-hidden="true">
+      <DevinMark class="h-[420px] w-[420px]" />
+    </div>
+    <div class="section-x relative py-14 md:py-20">
+      <img src="/assets/chicago-skyline.png" alt="Line drawing of the Chicago skyline" class="mb-8 w-full max-w-[440px] mix-blend-multiply" />
+      <div class="mb-5 flex items-center gap-[14px]">
+        <div class="flex gap-[6px] text-[var(--color-red)]" aria-hidden="true"><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /></div>
+        <p class="eyebrow">ABOUT THE CHAPTER</p>
+      </div>
+      <h1 class="max-w-3xl text-5xl font-normal leading-[0.98] tracking-[-2px] md:text-7xl">Chicago's chapter of<br />the Devin community.</h1>
+      <p class="eyebrow mt-7">VOLUNTEER-RUN&nbsp;&nbsp;/&nbsp;&nbsp;FREE TO JOIN&nbsp;&nbsp;/&nbsp;&nbsp;2ND THURSDAYS, THE LOOP</p>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
+        Devin Chicago is a volunteer-run meetup for engineers in this city who build with Devin, the autonomous software engineer from Cognition. Here is who makes it, who runs it locally, and who else in town is using it.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <p class="eyebrow mb-10">[ 01 ]&nbsp;&nbsp;COGNITION AND DEVIN</p>
+      <div class="grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2">
+        <article class="bg-white p-7 md:p-10">
+          <p class="eyebrow">Cognition</p>
+          <h2 class="mt-4 text-3xl font-normal leading-tight tracking-[-0.8px] md:text-4xl">The applied AI lab<br />behind Devin.</h2>
+          <p class="mt-5 text-sm leading-7 text-[var(--color-muted)]">
+            Cognition believes the purpose of technology is to expand human capacity, working alongside people rather than replacing meaningful work. Its tools help engineers operate more like architects: strategizing, designing systems and solving problems while agents handle the repetitive engineering work.
+          </p>
+          <a href="https://cognition.com" target="_blank" rel="noreferrer" class="mt-5 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">cognition.com</a>
+        </article>
+        <article class="bg-white p-7 md:p-10">
+          <p class="eyebrow">Devin</p>
+          <h2 class="mt-4 text-3xl font-normal leading-tight tracking-[-0.8px] md:text-4xl">The autonomous<br />software engineer.</h2>
+          <p class="mt-5 text-sm leading-7 text-[var(--color-muted)]">
+            Devin plans, writes, tests and ships production code on its own, working inside your codebase and the tools your team already uses. It runs in the cloud or on your machine, tests in its own browser, and keeps going until the pull request is ready to merge.
+          </p>
+          <a href="https://devin.ai" target="_blank" rel="noreferrer" class="mt-5 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">devin.ai</a>
+        </article>
+      </div>
+      <div class="mt-px grid gap-px border border-t-0 border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-4">
+        {capabilities.map(([number, title, body]) => (
+          <article class="bg-white p-6">
+            <p class="eyebrow">{number}</p>
+            <h3 class="mt-4 text-base font-medium">{title}</h3>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-[var(--color-panel)]">
+    <div class="section-x py-16 md:py-24">
+      <p class="eyebrow mb-10">[ 02 ]&nbsp;&nbsp;CHICAGO AMBASSADORS</p>
+      <div class="grid gap-10 lg:grid-cols-[1fr_620px] lg:items-start">
+        <div>
+          <h2 class="max-w-xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">The two people<br />holding the door open.</h2>
+          <p class="mt-6 max-w-xl text-base leading-7 text-[var(--color-muted)]">
+            Ambassadors are local engineers who volunteer to run the chapter. They book the room, line up the demos, and make sure nobody stands alone at their first meetup.
+          </p>
+        </div>
+        <div class="grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2">
+          {[
+            ["JL", "Jason Lee"],
+            ["M", "Michelle"],
+          ].map(([initials, name]) => (
+            <article class="bg-white">
+              <div class="flex h-56 items-center justify-center bg-[var(--color-blue-soft)] text-6xl font-medium tracking-[-2px] text-[var(--color-muted)]">{initials}</div>
+              <div class="p-5">
+                <h3 class="flex items-center gap-2 text-lg font-medium">{name} <ChicagoStar class="h-3.5 w-3.5" /></h3>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">Devin Chicago Ambassador</p>
+                <a href="/contact/" class="mt-3 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">Say hello</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <p class="eyebrow mb-10">[ 03 ]&nbsp;&nbsp;BUILDING WITH DEVIN, IN CHICAGO</p>
+      <h2 class="max-w-2xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Devin customers<br />with a Chicago address.</h2>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
+        These companies have a headquarters or office here. Odds are someone from one of them is at the next meetup.
+      </p>
+      <div class="mt-12 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+        {companies.map(([number, name, kind, domain]) => (
+          <article class="grid gap-3 py-5 md:grid-cols-[52px_1fr_auto_auto] md:items-center">
+            <p class="eyebrow">{number}</p>
+            <h3 class="text-lg font-medium">{name}</h3>
+            <p class="flex items-center gap-2 text-sm text-[var(--color-muted)]"><ChicagoStar class="h-3 w-3" />{kind}</p>
+            <a href={`https://${domain}`} target="_blank" rel="noreferrer" class="text-sm text-[var(--color-link)] underline underline-offset-4">{domain}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Now you know us." subtitle="Come meet us, Chicago." />
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import DevinLogo from "./DevinLogo.astro";
+import ChicagoStar from "./ChicagoStar.astro";
+import { joinCommunityUrl, navItems } from "../lib/site";
+
+interface Props {
+  simple?: boolean;
+}
+const { simple = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+const joinIsExternal = joinCommunityUrl.startsWith("http");
+---
+
+<header class="page-shell border-b border-[var(--color-line)] bg-[var(--color-bg)]">
+  <div class="section-x flex min-h-[82px] items-center justify-between gap-6 py-5">
+    <a href="/" class="flex items-center gap-[10px] text-[var(--color-ink)]" aria-label="Devin Chicago home">
+      <DevinLogo />
+      <ChicagoStar />
+      <span class="text-[23px] tracking-[-0.5px] text-[var(--color-muted)]">Chicago</span>
+    </a>
+
+    {simple ? (
+      <div class="eyebrow">DEVIN CHICAGO / EVENT</div>
+    ) : (
+      <>
+        <nav class="hidden items-center gap-9 md:flex" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={["nav-link", currentPath.startsWith(item.href) && "text-[var(--color-ink)]"]}
+              aria-current={currentPath.startsWith(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={joinCommunityUrl}
+            target={joinIsExternal ? "_blank" : undefined}
+            rel={joinIsExternal ? "noreferrer" : undefined}
+            class="button-primary px-4 py-2"
+          >
+            Join the community
+          </a>
+        </nav>
+
+        <details class="relative md:hidden" data-mobile-nav>
+          <summary class="button-secondary list-none px-4 py-2 marker:hidden [&::-webkit-details-marker]:hidden">Menu</summary>
+          <nav class="absolute right-0 top-[calc(100%+12px)] z-50 flex w-64 flex-col gap-1 border border-[var(--color-line)] bg-white p-3 shadow-[0_18px_50px_rgb(0_0_0/0.12)]" aria-label="Mobile navigation">
+            {navItems.map((item) => (
+              <a href={item.href} class="rounded-md px-3 py-3 text-[15px] text-[var(--color-muted)] hover:bg-[var(--color-panel)] hover:text-[var(--color-ink)]">
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={joinCommunityUrl}
+              target={joinIsExternal ? "_blank" : undefined}
+              rel={joinIsExternal ? "noreferrer" : undefined}
+              class="button-primary mt-2"
+            >
+              Join the community
+            </a>
+          </nav>
+        </details>
+      </>
+    )}
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll("[data-mobile-nav] a").forEach((link) => {
+    link.addEventListener("click", () => {
+      const details = link.closest("details");
+      if (details) details.removeAttribute("open");
+    });
+  });
+</script>

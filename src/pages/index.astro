@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChicagoStar from "../components/ChicagoStar.astro";
+import DevinLogo from "../components/DevinLogo.astro";
+import DevinMark from "../components/DevinMark.astro";
+import CtaBand from "../components/CtaBand.astro";
+import EventRows from "../components/EventRows.astro";
+import { joinCommunityUrl } from "../lib/site";
+
+const joinIsExternal = joinCommunityUrl.startsWith("http");
+const problems = [
+  ["01", "The playbook changes monthly", "What worked last quarter is already outdated, and you find out the hard way."],
+  ["02", "Your team wants proof", "You believe in agents, but you have no local examples to point to on Monday."],
+  ["03", "Trial and error is expensive", "Every lesson you learn alone is one someone a few blocks away already paid for."],
+];
+const benefits = [
+  "Real workflows from Chicago teams, not slideware",
+  "Hands-on build nights with Devin power users",
+  "A network that answers, refers and hires",
+];
+const rules = [
+  ["High-agency builders first.", "No sales pitches from the stage."],
+  ["Every level welcome.", "Your first session or your thousandth."],
+  ["Share what broke.", "Not just what shipped."],
+];
+const stops = [
+  ["01", "Join the mission", "Free, and it takes thirty seconds. You get the event calendar and the members' channel."],
+  ["02", "Come to a meetup", "Second Thursday of every month in the Loop. Bring a laptop and one thing you're stuck on."],
+  ["03", "Ship with Devin", "Take a proven workflow back to your team and show them what it can do."],
+];
+---
+
+<BaseLayout title="Devin Chicago" description="Build with Devin, backed by Chicago. Free community meetups for engineers learning and shipping with AI agents.">
+  <section class="page-shell relative overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-bg)]">
+    <div class="pointer-events-none absolute right-[-260px] top-[-120px] hidden text-black opacity-[0.04] lg:block" aria-hidden="true">
+      <DevinMark class="h-[430px] w-[430px]" />
+    </div>
+    <div class="section-x relative grid gap-12 py-14 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_500px] lg:items-center lg:gap-14">
+      <div class="max-w-2xl">
+        <img src="/assets/chicago-skyline.png" alt="Line drawing of the Chicago skyline" class="mb-8 w-full max-w-[440px] mix-blend-multiply" loading="eager" />
+        <div class="mb-5 flex items-center gap-[14px]">
+          <div class="flex gap-[6px] text-[var(--color-red)]" aria-hidden="true">
+            <ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" />
+          </div>
+          <p class="eyebrow">CHICAGO CHAPTER · COGNITION DEVIN COMMUNITY</p>
+        </div>
+        <h1 class="text-5xl font-normal leading-[0.98] tracking-[-2px] text-[var(--color-ink)] md:text-7xl">
+          Build with Devin,<br />backed by Chicago.
+        </h1>
+        <p class="eyebrow mt-7">COMMUNITY&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;NETWORKING&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;LEARNING</p>
+        <p class="mt-5 max-w-xl text-base leading-7 text-[var(--color-muted)]">
+          Devin Chicago is the community-run chapter where local engineers trade real workflows, build side by side, and stop figuring out AI agents alone. Free to join, open to every level.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={joinCommunityUrl} target={joinIsExternal ? "_blank" : undefined} rel={joinIsExternal ? "noreferrer" : undefined} class="button-primary">Join the community</a>
+          <a href="#events" class="button-secondary">See upcoming events</a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[500px]">
+        <img src="/images/chicago-skyline-photo.jpg" alt="Chicago skyline in black and white" class="h-[420px] w-full object-cover grayscale md:h-[580px]" />
+        <div class="absolute bottom-5 left-5 right-5 border border-[var(--color-line)] bg-white p-4 shadow-[0_12px_40px_rgb(0_0_0/0.16)] sm:right-auto sm:w-[350px]">
+          <div class="flex gap-4">
+            <div class="border-r border-[var(--color-line)] pr-4 text-center">
+              <div class="eyebrow">THU</div>
+              <div class="font-mono-dv text-4xl leading-none">14</div>
+            </div>
+            <div>
+              <p class="eyebrow">NEXT MEETUP · THE LOOP</p>
+              <h2 class="mt-1 text-lg font-medium tracking-[-0.2px]">Build Night: ship a PR with Devin</h2>
+              <p class="mt-1 text-sm text-[var(--color-muted)]">6:00 PM · Free · RSVP open</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b-4 border-[var(--color-blue)] bg-white">
+    <div class="section-x grid divide-y divide-[var(--color-line)] md:grid-cols-3 md:divide-x md:divide-y-0">
+      {[
+        ["Free", "to join, always"],
+        ["Monthly", "second Thursday, in the Loop"],
+        ["Community-run", "by Chicago builders"],
+      ].map(([value, label]) => (
+        <div class="flex items-center gap-3 py-5 md:px-8 md:first:pl-0 md:last:pr-0">
+          <ChicagoStar class="h-4 w-4 shrink-0" />
+          <div>
+            <span class="text-xl font-medium tracking-[-0.3px]">{value}</span>
+            <span class="ml-2 text-sm text-[var(--color-muted)]">{label}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x grid gap-12 py-16 md:py-24 lg:grid-cols-[420px_1fr]">
+      <div>
+        <h2 class="text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">The docs won't tell you what breaks in production.</h2>
+        <p class="mt-6 text-base leading-7 text-[var(--color-muted)]">
+          AI agents are rewriting how software gets built. Nobody should have to work out the biggest shift in engineering by themselves, at a desk, after hours.
+        </p>
+      </div>
+      <div class="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+        {problems.map(([number, title, body]) => (
+          <article class="grid gap-3 py-7 md:grid-cols-[72px_1fr]">
+            <div class="eyebrow">{number}</div>
+            <div>
+              <h3 class="text-xl font-medium tracking-[-0.3px]">{title}</h3>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-[var(--color-panel)]">
+    <div class="section-x grid gap-12 py-16 md:py-24 lg:grid-cols-[520px_1fr]">
+      <img src="/images/meetup-photo.jpg" alt="Chicago builders gathered for a Devin community meetup" class="h-[360px] w-full object-cover md:h-[560px]" loading="lazy" />
+      <div class="flex flex-col justify-center">
+        <h2 class="max-w-xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">We were the only ones on our teams trying this, too.</h2>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
+          Devin Chicago is a volunteer-run chapter of the Cognition Devin community, organized by founders, technical and GTM engineers who work in this city. We know what it feels like to pitch agents to a skeptical team, so we built the room we wished we had.
+        </p>
+        <ul class="mt-7 space-y-3">
+          {benefits.map((benefit) => (
+            <li class="flex items-center gap-3 text-sm font-medium">
+              <ChicagoStar class="h-3.5 w-3.5 shrink-0" />
+              <span>{benefit}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10 border-t border-[var(--color-line)] pt-6">
+          <p class="eyebrow mb-5">How we show up</p>
+          <div class="grid gap-5 md:grid-cols-3">
+            {rules.map(([title, body]) => (
+              <div>
+                <h3 class="text-sm font-medium">{title}</h3>
+                <p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Getting plugged in takes one train ride.</h2>
+      <div class="relative mt-12 grid gap-10 md:grid-cols-3">
+        <div class="absolute left-0 right-0 top-[9px] hidden h-[2px] bg-[var(--color-blue)] md:block" aria-hidden="true"></div>
+        {stops.map(([number, title, body]) => (
+          <article class="relative">
+            <div class="relative z-10 mb-7 h-5 w-5 rounded-full border-2 border-[var(--color-blue)] bg-white"></div>
+            <p class="eyebrow">{number}</p>
+            <h3 class="mt-2 text-xl font-medium tracking-[-0.3px]">{title}</h3>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="page-shell scroll-mt-8 border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 class="text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Upcoming in the city</h2>
+          <p class="mt-3 text-sm text-[var(--color-muted)]">Every 2nd Thursday of the month</p>
+        </div>
+        <a href="/events/" class="text-sm text-[var(--color-link)] underline underline-offset-4">View all events</a>
+      </div>
+      <EventRows />
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-[var(--color-panel)]">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Two ways the next year can go.</h2>
+      <div class="mt-12 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2">
+        <div class="bg-white p-7 md:p-9">
+          <p class="eyebrow mb-6">GOING IT ALONE</p>
+          <ul class="space-y-5 text-sm text-[var(--color-muted)]">
+            <li class="flex gap-3"><span aria-hidden="true">×</span>Months lost repeating mistakes others already solved</li>
+            <li class="flex gap-3"><span aria-hidden="true">×</span>Pilots that stall because nobody trusts the results</li>
+            <li class="flex gap-3"><span aria-hidden="true">×</span>Watching the shift happen from the sidelines</li>
+          </ul>
+        </div>
+        <div class="bg-white p-7 md:p-9">
+          <p class="eyebrow mb-6">WITH DEVIN CHICAGO</p>
+          <ul class="space-y-5 text-sm font-medium text-[var(--color-ink)]">
+            <li class="flex gap-3"><span class="text-[var(--color-blue)]" aria-hidden="true">✓</span>Proven workflows you can run today</li>
+            <li class="flex gap-3"><span class="text-[var(--color-blue)]" aria-hidden="true">✓</span>Local proof that wins over your team</li>
+            <li class="flex gap-3"><span class="text-[var(--color-blue)]" aria-hidden="true">✓</span>A crew of builders who know your name</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">The room, the tools,<br />and the people who make it free.</h2>
+      <div class="mt-12 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-3">
+        <div class="bg-white p-7">
+          <DevinLogo class="h-8 w-auto" />
+          <p class="eyebrow mt-8">Sponsor</p>
+          <a href="https://devin.ai" target="_blank" rel="noreferrer" class="mt-1 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">devin.ai</a>
+        </div>
+        <div class="bg-white p-7">
+          <img src="/assets/ferris-logo.png" alt="Ferris & Co logo" class="h-10 w-auto object-contain" loading="lazy" />
+          <p class="eyebrow mt-8">Venue Partner</p>
+          <a href="https://ferrischicago.com" target="_blank" rel="noreferrer" class="mt-1 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">ferrischicago.com</a>
+        </div>
+        <div class="bg-white p-7">
+          <div class="flex h-10 items-center text-xl font-medium text-[var(--color-muted)]">Your company here</div>
+          <p class="eyebrow mt-8">Help keep every event free</p>
+          <a href="/contact/" class="mt-1 inline-block text-sm text-[var(--color-link)] underline underline-offset-4">Become a sponsor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Stop building alone." subtitle="Your seat's saved, Chicago." />
+</BaseLayout>
