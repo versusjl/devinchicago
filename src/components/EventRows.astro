@@ -1,0 +1,26 @@
+---
+import { events } from "../lib/events";
+
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+const rows = typeof limit === "number" ? events.slice(0, limit) : events;
+---
+
+<div class="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+  {rows.map((event) => (
+    <article class="grid gap-4 py-6 md:grid-cols-[92px_1fr_auto] md:items-center">
+      <div class="flex items-baseline gap-2 md:block">
+        <div class="font-mono-dv text-xl text-[var(--color-ink)]">{event.dateLabel}</div>
+        <div class="eyebrow">{event.day}</div>
+      </div>
+      <div>
+        <h3 class="text-lg font-medium tracking-[-0.2px] text-[var(--color-ink)]">{event.title}</h3>
+        <p class="mt-1 text-sm text-[var(--color-muted)]">{event.description}</p>
+        <p class="mt-2 text-xs uppercase tracking-[0.08em] text-[var(--color-muted)]">{event.location} · {event.time}</p>
+      </div>
+      <a href={`/events/${event.slug}/#rsvp`} class="button-secondary justify-self-start md:justify-self-end">RSVP</a>
+    </article>
+  ))}
+</div>

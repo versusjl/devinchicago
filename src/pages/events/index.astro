@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EventRows from "../../components/EventRows.astro";
+import CtaBand from "../../components/CtaBand.astro";
+---
+
+<BaseLayout title="Events" description="Upcoming Devin Chicago events, meetups, build nights, and user group sessions.">
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <p class="eyebrow">DEVIN CHICAGO / EVENTS</p>
+      <h1 class="mt-5 max-w-3xl text-5xl font-normal leading-[0.98] tracking-[-2px] md:text-7xl">Upcoming in the city</h1>
+      <p class="mt-5 max-w-xl text-base leading-7 text-[var(--color-muted)]">Every 2nd Thursday of the month in the Loop. Free to join, open to every level.</p>
+      <div class="mt-12">
+        <EventRows />
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Come for the workflows." subtitle="Stay for the room." />
+</BaseLayout>

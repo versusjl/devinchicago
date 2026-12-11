@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChicagoStar from "../components/ChicagoStar.astro";
+import JoinForm from "../components/forms/JoinForm";
+---
+
+<BaseLayout title="Join" description="Join the Devin Chicago community.">
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_520px]">
+      <div>
+        <div class="mb-5 flex items-center gap-[14px]">
+          <div class="flex gap-[6px] text-[var(--color-red)]" aria-hidden="true"><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /></div>
+          <p class="eyebrow">JOIN DEVIN CHICAGO</p>
+        </div>
+        <h1 class="max-w-2xl text-5xl font-normal leading-[0.98] tracking-[-2px] md:text-7xl">Your seat's saved,<br />Chicago.</h1>
+        <p class="mt-6 max-w-xl text-base leading-7 text-[var(--color-muted)]">
+          Join free and hear about build nights, demos, speaker openings, and ways to trade real Devin workflows with people across the city.
+        </p>
+        <div class="mt-10 grid max-w-xl gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3">
+          <div class="bg-white p-5">
+            <p class="eyebrow">FREE</p>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">No cost to join.</p>
+          </div>
+          <div class="bg-white p-5">
+            <p class="eyebrow">MONTHLY</p>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Second Thursdays in the Loop.</p>
+          </div>
+          <div class="bg-white p-5">
+            <p class="eyebrow">OPEN</p>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Every experience level is welcome.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border border-[var(--color-line)] bg-white p-5 md:p-7">
+        <JoinForm client:load />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

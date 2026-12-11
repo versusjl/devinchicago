@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChicagoStar from "../components/ChicagoStar.astro";
+import SpeakerForm from "../components/forms/SpeakerForm";
+
+const audiences = [
+  ["Scaling startups", "Small teams using Devin to ship like bigger ones. Show us how you split the work between people and agents."],
+  ["Local companies", "Teams rolling Devin out across an engineering org. Tell us what held up and what you'd do differently."],
+  ["High-agency individuals", "Solo builders, tinkerers and people who just went and did it. No company required."],
+];
+const talkTypes = [
+  ["01", "How you use Devin in your workflows", "Walk us through a real task from prompt to merged PR."],
+  ["02", "What you're building", "Demo the product, the side project or the experiment."],
+  ["03", "Workflows that change how you work", "The playbooks, automations and habits your team now relies on."],
+  ["04", "Tools that make Devin a better product", "Integrations, extensions and feedback that push Devin forward."],
+];
+const steps = [
+  ["01", "Apply", "Fill in the short form. A rough idea is enough to start."],
+  ["02", "Shape it with an ambassador", "We'll help you find the angle and pick the right event for it."],
+  ["03", "Take the stage", "Share it with a room of Chicago engineers who want you to do well."],
+];
+---
+
+<BaseLayout title="Speak" description="Apply to speak at Devin Chicago and share how you build with Devin.">
+  <section class="bg-[var(--color-ink-dark)] text-white">
+    <div class="page-shell relative overflow-hidden">
+      <div class="section-x grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_430px] lg:items-start">
+        <div class="pt-2 lg:pt-10">
+          <img src="/assets/chicago-skyline-white.png" alt="White line drawing of the Chicago skyline" class="mb-8 w-full max-w-[400px] opacity-90" />
+          <div class="mb-5 flex items-center gap-[14px]">
+            <div class="flex gap-[6px] text-[var(--color-red)]" aria-hidden="true"><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /><ChicagoStar class="h-3 w-3" /></div>
+            <p class="eyebrow !text-[var(--color-muted-dark)]">SPEAK AT DEVIN CHICAGO</p>
+          </div>
+          <h1 class="max-w-2xl text-5xl font-normal leading-[0.98] tracking-[-2px] md:text-7xl">Chicago builds with Devin.<br />Come show us how.</h1>
+          <p class="eyebrow mt-7 !text-[var(--color-muted-dark)]">OPEN CALL&nbsp;&nbsp;/&nbsp;&nbsp;EVERY EVENT&nbsp;&nbsp;/&nbsp;&nbsp;CHICAGO</p>
+          <p class="mt-5 max-w-xl text-base leading-7 text-white/60">
+            We're looking for local startups, scaling companies and high-agency individuals to share how Devin fits into their work. If you've built something, changed a workflow, or made Devin better, this stage is yours.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#apply" class="button-primary !bg-white !text-black">Apply to speak</a>
+            <a href="#good-talk" class="button-secondary !border-white/20 !text-white hover:!border-white">What makes a good talk</a>
+          </div>
+        </div>
+        <div id="apply" class="scroll-mt-8 bg-white p-5 text-[var(--color-ink)] shadow-[0_24px_80px_rgb(0_0_0/0.35)] md:p-6">
+          <SpeakerForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-y-4 border-[var(--color-blue)] bg-white">
+    <div class="section-x py-12 text-center md:py-16">
+      <div class="mb-5 flex justify-center gap-2 text-[var(--color-red)]" aria-hidden="true"><ChicagoStar class="h-4 w-4" /><ChicagoStar class="h-4 w-4" /><ChicagoStar class="h-4 w-4" /><ChicagoStar class="h-4 w-4" /></div>
+      <p class="eyebrow">OUR PROGRAMMING PROMISE</p>
+      <h2 class="mx-auto mt-5 max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-6xl">Every event, our goal is to include<br />local community members in the content.</h2>
+    </div>
+  </section>
+
+  <section id="good-talk" class="page-shell scroll-mt-8 border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">You don't need a big logo.<br />You need something real to show.</h2>
+      <div class="mt-12 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-3">
+        {audiences.map(([title, body]) => (
+          <article class="bg-white p-6">
+            <h3 class="text-lg font-medium">{title}</h3>
+            <p class="mt-3 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-[var(--color-panel)]">
+    <div class="section-x grid gap-12 py-16 md:py-24 lg:grid-cols-[460px_1fr] lg:items-center">
+      <img src="/images/speaker-photo.jpg" alt="A speaker presenting to a room of Chicago builders" class="h-[360px] w-full object-cover md:h-[560px]" loading="lazy" />
+      <div>
+        <h2 class="max-w-xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">Four kinds of talks<br />we always have room for.</h2>
+        <div class="mt-10 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+          {talkTypes.map(([number, title, body]) => (
+            <article class="grid gap-3 py-6 md:grid-cols-[60px_1fr]">
+              <p class="eyebrow">{number}</p>
+              <div>
+                <h3 class="text-lg font-medium">{title}</h3>
+                <p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-16 md:py-24">
+      <p class="eyebrow mb-10">[ 03 ]&nbsp;&nbsp;HOW IT WORKS</p>
+      <h2 class="max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-5xl">From application to stage<br />in three stops.</h2>
+      <div class="relative mt-12 grid gap-10 md:grid-cols-3">
+        <div class="absolute left-0 right-0 top-[9px] hidden h-[2px] bg-[var(--color-blue)] md:block" aria-hidden="true"></div>
+        {steps.map(([number, title, body]) => (
+          <article class="relative">
+            <div class="relative z-10 mb-7 h-5 w-5 rounded-full border-2 border-[var(--color-blue)] bg-white"></div>
+            <p class="eyebrow">{number}</p>
+            <h3 class="mt-2 text-xl font-medium tracking-[-0.3px]">{title}</h3>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-shell border-b border-[var(--color-line)] bg-white">
+    <div class="section-x py-20 text-center md:py-28">
+      <h2 class="mx-auto max-w-3xl text-4xl font-normal leading-[1.05] tracking-[-1px] md:text-6xl">The next lineup isn't set.<br />Put your name on it.</h2>
+      <a href="#apply" class="button-primary mt-8">Apply to speak</a>
+    </div>
+  </section>
+</BaseLayout>
